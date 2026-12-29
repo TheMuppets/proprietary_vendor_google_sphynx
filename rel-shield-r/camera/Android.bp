@@ -1,0 +1,15 @@
+filegroup {
+  name: "camera.tegra.sphynx_64-srcs",
+  srcs: ["lib64/hw/camera.tegra.sphynx.so"],
+}
+
+cc_defaults {
+  name: "camera.tegra.sphynx_64-defaults",
+  target: {
+    android_arm64: {
+      srcs: [":camera.tegra.sphynx_64-srcs"],
+      shared_libs: ["libbinder", "libcutils", "liblog", "libhardware_legacy", "libjpeg", "libnvddk_2d_v2", "libnvmm_utils", "libnvos", "libnvrm_mem", "libnvrm_host1x", "libnvrm_surface", "libnvtvmr", "libui-v30", "libutils", "libhardware", "libnvcam_imageencoder", "libnvmm", "libnvmm_camera_v3", "libnvgr", "libnvscf", "libnvcamlog", "libcamera_metadata", "libGLESv2", "libnvodm_imager", "libpower", "libsensorndkbridge", "libc++", "libc", "libm", "libdl", ],
+    },
+  },
+}
+
